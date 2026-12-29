@@ -50,10 +50,9 @@ const letterMotions = [
     <section class="relative overflow-hidden">
       <Container class="relative flex items-center gap-[clamp(40px,5vw,72px)] pt-[clamp(56px,8vw,112px)] pb-[clamp(56px,7vw,96px)]">
         <div class="flex-1 min-w-0">
-          <div class="inline-flex items-center gap-2.5 font-mono font-medium text-xs uppercase mb-8 text-muted rounded-full border tracking-wider border-line py-1.75 pl-2.75 pr-3.5">
-            <span class="size-2 rounded-full bg-moss motion-safe:animate-pulse"></span>
+          <p class="mb-6 text-[15px] font-medium text-muted">
             <Emphasis segments={hero.status} />
-          </div>
+          </p>
           <h1 class="font-serif text-[clamp(68px,10vw,136px)]/[0.88] tracking-[-0.03em]">
             {hero.heading.map((segment) =>
               segment.em ? (
@@ -128,7 +127,7 @@ const letterMotions = [
     class="flex flex-wrap gap-x-[clamp(32px,5vw,80px)] gap-y-6 py-[clamp(72px,9vw,128px)]"
   >
     <Eyebrow as="h2" class="basis-50 shrink-0 grow-0 pt-3">
-      01 — {about.eyebrow}
+      {about.eyebrow}
     </Eyebrow>
     <div class="flex-[1_1_520px] min-w-0">
       <p class="font-serif text-[clamp(30px,3.6vw,50px)]/[1.12] tracking-[-0.01em] text-pretty">
@@ -144,9 +143,6 @@ const letterMotions = [
     class="flex flex-wrap gap-x-[clamp(32px,5vw,80px)] gap-y-8 pb-[clamp(72px,9vw,128px)]"
   >
     <div class="flex-[0_1_320px]">
-      <Eyebrow as="p" class="mb-3.5">
-        02 — {experience.eyebrow}
-      </Eyebrow>
       <h2 class="font-serif text-[clamp(44px,5vw,68px)]/none tracking-[-0.02em] mb-5.5">
         <Emphasis segments={experience.heading} />
       </h2>
@@ -180,5 +176,5 @@ const letterMotions = [
       ))}
     </ul>
   </Container>
-  <ContactSection number="03" contact={contact} />
+  <ContactSection contact={contact} />
 </Layout>

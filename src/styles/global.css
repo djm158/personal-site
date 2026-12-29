@@ -125,14 +125,14 @@
   }
 
   /* height of the sticky header: py-3 around its tallest child, plus the 1px border.
-     Under 760px that's the 44px Menu button (69px); above, the 38px Résumé button (63px).
+     Under 760px that's the 44px Menu button (69px); above, the 36px avatar and links (61px).
      Anchor targets stop below it. Update these if the header's padding or controls change */
   html {
     --header-h: 69px;
     scroll-padding-top: var(--header-h);
 
     @variant nav {
-      --header-h: 63px;
+      --header-h: 61px;
     }
 
     @media (prefers-reduced-motion: no-preference) {

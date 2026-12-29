@@ -138,7 +138,7 @@ by Dan on the preview, not by code review. Now a rule in `CLAUDE.md`.
 **Smooth section scrolling in CSS, offset by the header height** · 2026-10-31 · agent/smooth-scroll (agent)
 `scroll-behavior: smooth` under `prefers-reduced-motion: no-preference` and
 `scroll-padding-top` on `html`, instead of porting the design's `jump()`. The header's height
-lives in `--header-h` (69px under 760px, 63px above), written by hand from its padding and
+lives in `--header-h` (69px under 760px, 61px above), written by hand from its padding and
 tallest control, since CSS can't measure it. The résumé roles' `scroll-margin-top` now
 subtracts it, so they land where they did before.
 
@@ -181,6 +181,17 @@ the cyclist easter egg with it.
 The soft glow that trailed the cursor across the hero is gone. It's a stock "spotlight" effect
 common on templated and AI-generated sites, and it competed with the avatar's cursor-following
 eyes, which are now the hero's one pointer interaction.
+
+**Plainer labels, status line and header link, a departure from the design** · 2026-12-29 · feat/plainer-labels
+Dan's call, after checking the site against the
+[unslop-ui](https://gist.github.com/una/0d38779ee4957903d0f20098c2126cd2) list of habits that make
+a UI look AI-generated. Small labels are in the body font and sentence case, not spaced-out mono
+capitals, and the section numbers are gone. Experience and Contact lost their labels, since their
+headings are enough; About keeps its label because it is that section's only heading. The hero
+status is a plain line, with no pill or pulsing dot. The header's Résumé is a plain link next to
+About and Contact, so it no longer competes with the page's own filled button. The contact
+form's thank-you message keeps the form's height, measured as it is sent, so the page doesn't
+jump (agent).
 
 ## Site features
 

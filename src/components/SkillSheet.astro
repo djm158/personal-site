@@ -17,11 +17,11 @@ const { skills, roles } = Astro.props;
 const roleCount = (skill: string) =>
   roles.filter((role) => role.tags?.includes(skill)).length;
 const skillTotal = skills.reduce((n, group) => n + group.items.length, 0);
-// The bar sticks under the header, which is 69px tall with the Menu button and 63px from the
+// The bar sticks under the header, which is 69px tall with the Menu button and 61px from the
 // nav breakpoint. Re-measure if the header changes.
 ---
 
-<div class="sticky top-[69px] nav:top-[63px] z-30 -mx-gutter px-gutter py-2.5 mt-7 bg-bg/92 backdrop-blur-[14px] border-b border-line min-[1000px]:hidden">
+<div class="sticky top-[69px] nav:top-[61px] z-30 -mx-gutter px-gutter py-2.5 mt-7 bg-bg/92 backdrop-blur-[14px] border-b border-line min-[1000px]:hidden">
   <div class="flex items-center gap-2.5">
     <button
       type="button"
