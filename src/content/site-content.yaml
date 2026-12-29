@@ -4,12 +4,12 @@ description: >-
   TypeScript products, with full-stack ownership from backend to accessibility.
 
 hero:
-  status: Open to senior frontend and full stack roles
+  status: Building at AcuityMD
   heading: Hi, I'm *Dan.*
   intro: >-
     A senior product engineer building end-to-end in TypeScript—where clean
-    architecture meets obsessive UI polish. Most recently Staff Engineer at
-    Wizard AI.
+    architecture meets obsessive UI polish. Now at AcuityMD, previously Staff
+    Engineer at Wizard AI.
   resumeLink: View résumé
   emailLink: Say hello
   # The avatar's easter egg: five clicks send a cyclist out, five more send him off.
