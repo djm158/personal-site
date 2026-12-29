@@ -50,9 +50,10 @@ const letterMotions = [
     <section class="relative overflow-hidden">
       <Container class="relative flex items-center gap-[clamp(40px,5vw,72px)] pt-[clamp(56px,8vw,112px)] pb-[clamp(56px,7vw,96px)]">
         <div class="flex-1 min-w-0">
-          <p class="mb-6 text-[15px] font-medium text-muted">
+          <div class="inline-flex items-center gap-2.5 font-medium text-[13px] mb-8 text-muted rounded-full border border-line py-1.75 pl-2.75 pr-3.5">
+            <span class="size-2 rounded-full bg-moss motion-safe:animate-pulse"></span>
             <Emphasis segments={hero.status} />
-          </p>
+          </div>
           <h1 class="font-serif text-[clamp(68px,10vw,136px)]/[0.88] tracking-[-0.03em]">
             {hero.heading.map((segment) =>
               segment.em ? (
