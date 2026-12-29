@@ -112,20 +112,24 @@ const skillTotal = skills.reduce((n, group) => n + group.items.length, 0);
           <div class="flex flex-wrap gap-1.5">
             {group.items.map((skill) => {
               const count = roleCount(skill);
+              // The chip is `relative` so its sr-only text scrolls with it, rather than
+              // overflowing the dialog. The number is `inline-block` to put a space before it
+              // in the chip's accessible name ("TypeScript 5 roles").
               return (
                 <Chip
                   data-skill={skill}
-                  aria-label={
-                    count
-                      ? `${skill}, ${count} role${count > 1 ? "s" : ""}`
-                      : `${skill}, not tagged on a role yet`
-                  }
                   variant={count ? "soft" : "dashed"}
                   size="md"
+                  class="relative"
                 >
                   {skill}
-                  <span class="ml-1.5 font-mono text-[10.5px] text-muted in-aria-pressed:text-onink/70">
-                    {count || "–"}
+                  <span class="inline-block ml-1.5 font-mono text-[10.5px] text-muted in-aria-pressed:text-onink/70">
+                    {count || <span aria-hidden="true">–</span>}
+                    <span class="sr-only">
+                      {count
+                        ? ` role${count > 1 ? "s" : ""}`
+                        : " not tagged on a role yet"}
+                    </span>
                   </span>
                 </Chip>
               );
