@@ -54,7 +54,7 @@ const letterMotions = [
             <span class="size-2 rounded-full bg-moss motion-safe:animate-pulse"></span>
             <Emphasis segments={hero.status} />
           </div>
-          <h1 class="font-serif text-[clamp(68px,10vw,136px)]/[0.88] tracking-[-0.03em]">
+          <h1 class="font-serif text-[clamp(68px,10vw,136px)]/[0.88] max-hero:text-[clamp(68px,14vw,136px)]/[0.88] tracking-[-0.03em]">
             {hero.heading.map((segment) =>
               segment.em ? (
                 <em class="text-accent">
@@ -78,7 +78,7 @@ const letterMotions = [
               ),
             )}
           </h1>
-          <p class="mt-7 font-light text-[clamp(20px,2.1vw,27px)]/[1.35] tracking-[-0.01em] max-w-[30ch] text-pretty">
+          <p class="mt-7 font-light text-[clamp(20px,2.1vw,27px)]/[1.35] tracking-[-0.01em] max-w-[30ch] max-hero:max-w-[36ch] text-pretty">
             <Emphasis segments={hero.intro} />
           </p>
           <div class="flex flex-wrap gap-3 mt-10">
