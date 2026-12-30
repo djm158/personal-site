@@ -11,3 +11,12 @@
 
 [build.environment]
   TYPST_VERSION = "0.15.1"
+
+# No Content-Security-Policy yet: the inline theme script needs its own decision first.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
