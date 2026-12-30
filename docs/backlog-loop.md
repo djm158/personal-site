@@ -52,7 +52,7 @@ pnpm loop --watch
  │    3. fix      the verify pass found problems, CI failed, or Dan requested changes
  │    4. verify   a fresh run checks a ready PR in a real browser and reports
  │               (nothing found, or nothing visible changed: handed straight to Dan)
- │    5. new      the next backlog item, if fewer than 3 agent PRs are open;
+ │    5. new      the next backlog item, if fewer than 5 agent PRs are open;
  │               a retry if its last PR was closed with the `retry` label
  │
  ├─ fresh clone in ~/.cache/personal-site-loop/runs/<time>-<slug>/
@@ -109,9 +109,10 @@ once" until it was limited to one feature per session.
 **One PR per item, no stacking.** Each PR branches from `main`. Stacked PRs would make each
 review depend on the one below. Dependencies are handled in the backlog instead (below).
 
-**A cap of 3 open agent PRs.** Review is the bottleneck. Simon Willison: "the natural
+**A cap of 5 open agent PRs.** Review is the bottleneck. Simon Willison: "the natural
 bottleneck on all of this is how fast I can review the results". The cap keeps the queue at a
-size Dan can clear.
+size Dan can clear. It started at 3; Dan raised it to 5 on 2026-12-29, and `--max-prs` changes
+it for one run of the driver.
 
 **Opt-in tags in `BACKLOG.md`.** Only items tagged `(agent: slug)` are eligible. Content work
 and things Dan wants to build for practice are `(me)`; undecided design is `(deferred)`. This
@@ -232,7 +233,7 @@ between passes is when each fix run read its feedback (see _Dan's round_ below),
 that on a restart only means re-reading a few comments.
 
 **Finish open work before starting new work.** Each pass resumes, rebases or fixes an existing
-PR before it picks a new item. Those PRs are already open, so the 3-PR cap doesn't apply to
+PR before it picks a new item. Those PRs are already open, so the 5-PR cap doesn't apply to
 them. It keeps the queue moving toward "merged" instead of growing.
 
 **Resume: a draft without `needs-input` means "answered".** Agent PRs are drafts only while

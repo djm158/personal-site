@@ -148,3 +148,25 @@ for (const [failure, fail] of Object.entries(failures)) {
     }
   });
 }
+
+for (const width of [390, 1280]) {
+  test(`at ${width}px, sending the contact form doesn't change the page's height`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await openWithPosts(page);
+    const pageHeight = () =>
+      page.evaluate(() => document.documentElement.scrollHeight);
+    const before = await pageHeight();
+
+    await fillIn(page, valid);
+    await send(page);
+    await expect(
+      page.getByRole("heading", {
+        name: success.heading.replace("{name}", valid.name),
+      }),
+    ).toBeFocused();
+
+    expect(await pageHeight()).toBe(before);
+  });
+}

@@ -22,7 +22,8 @@ pnpm loop                                  # one pass, then exit
   7-day passes 90%, when the daily estimated budget is spent, or while CI is red on `main`.
   **Stops** after two failed runs in a row: read `.loop/runs.jsonl` and the kept run folder,
   then restart with `--force`.
-- Other options: `--every <min>` (idle check interval, default 3), `--model` (default opus),
+- Other options: `--max-prs <n>` (open agent PRs before it stops starting new items, default 5),
+  `--every <min>` (idle check interval, default 3), `--model` (default opus),
   `--verify-model` (default sonnet), `--budget`, `--daily-budget`, `--timeout`, `--keep`.
   `pnpm loop --help` lists them all.
 
