@@ -1,0 +1,37 @@
+name: Content notice
+
+# Labels a PR `content-changed` when it touches site copy or the loop's own rules, so Dan
+# knows to read those files closely. It's a notice, not a gate: his approval is what lets a PR
+# merge. Don't make it a required check: it doesn't run on PRs that touch none of these paths,
+# and a required check that never runs blocks the merge.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      # Site copy
+      - resume/resume.yaml
+      - src/content/**
+      # The loop's own rules and checks (CLAUDE.md is a symlink to AGENTS.md)
+      - CLAUDE.md
+      - AGENTS.md
+      - .claude/**
+      - .github/**
+
+permissions:
+  pull-requests: write # add the label
+
+jobs:
+  notice:
+    name: Content notice
+    # A fork's token is read-only, so it couldn't add the label
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Add the content-changed label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LABELS: repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels
+        run: |
+          gh api -X POST "$LABELS" -f "labels[]=content-changed" --silent ||
+            echo "::warning::This PR changes site copy or the loop's rules, but the content-changed label couldn't be added."

@@ -29,16 +29,16 @@ pnpm loop                                  # one pass, then exit
 
 ## Dan's side
 
-| You see                                                   | What it means                                   | What to do                                                                                                                                 |
-| --------------------------------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| A review request on an agent PR (`claude-reviewed`)       | Built, verified, problems fixed: your turn      | Try the Netlify preview. Approve and merge, or submit **Request changes**; the loop fixes your comments and requests your review again     |
-| A draft labelled `needs-input`                            | A run was blocked and asked a question          | Answer in a comment (or push a commit), then remove `needs-input`. The next pass resumes it                                                |
-| The content guard failing                                 | An agent PR touched content or the loop's rules | Read those files' diff. If the words are yours or a faithful move, add `content-ok` (only yours counts; it's removed if they change again) |
-| A PR you don't want                                       | —                                               | Close it. The item is then skipped as rejected                                                                                             |
-| A PR you want redone from scratch                         | —                                               | Comment on what to do differently, close it, add `retry`                                                                                   |
-| "Stranded: branch agent/x has no PR" in the loop's output | A run died after pushing                        | Delete the branch on GitHub; the item becomes eligible again                                                                               |
-| "Rejected: #n (x) was closed"                             | Reminder of an item you turned down             | Reword or retag it in `BACKLOG.md`, or add `retry` to the PR                                                                               |
-| Comments you leave with a plain **Comment** review        | —                                               | The loop ignores them. Use **Request changes** when you want it to act                                                                     |
+| You see                                                   | What it means                              | What to do                                                                                                                             |
+| --------------------------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| A review request on an agent PR (`claude-reviewed`)       | Built, verified, problems fixed: your turn | Try the Netlify preview. Approve and merge, or submit **Request changes**; the loop fixes your comments and requests your review again |
+| A draft labelled `needs-input`                            | A run was blocked and asked a question     | Answer in a comment (or push a commit), then remove `needs-input`. The next pass resumes it                                            |
+| The `content-changed` label                               | A PR touched site copy or the loop's rules | Read those files' diff closely before approving. Nothing blocks the merge except your approval                                         |
+| A PR you don't want                                       | —                                          | Close it. The item is then skipped as rejected                                                                                         |
+| A PR you want redone from scratch                         | —                                          | Comment on what to do differently, close it, add `retry`                                                                               |
+| "Stranded: branch agent/x has no PR" in the loop's output | A run died after pushing                   | Delete the branch on GitHub; the item becomes eligible again                                                                           |
+| "Rejected: #n (x) was closed"                             | Reminder of an item you turned down        | Reword or retag it in `BACKLOG.md`, or add `retry` to the PR                                                                           |
+| Comments you leave with a plain **Comment** review        | —                                          | The loop ignores them. Use **Request changes** when you want it to act                                                                 |
 
 Writing backlog items:
 
@@ -74,7 +74,7 @@ Writing backlog items:
   renaming `reviewed` once made it redo finished work and recreate the old label.
 - **After changing sandbox settings, run `pnpm loop --smoke`.** Silent failures are the risk:
   a build once "passed" with no fonts because the sandbox blocked the font download.
-- **`CLAUDE.md` is a symlink to `AGENTS.md`.** Edit `AGENTS.md`. The content guard lists both.
+- **`CLAUDE.md` is a symlink to `AGENTS.md`.** Edit `AGENTS.md`. The content notice lists both.
 - **Credentials:** never put the App's key or a real token in a command a Claude session runs
   (its safety checks block it anyway). Test with fake tokens; run real-credential checks
   yourself.
@@ -85,12 +85,10 @@ Writing backlog items:
   `djm158-site-loop[bot]`. Private key: base64 PEM in the login keychain, service
   `personal-site-loop-app-key`; only `scripts/loop/app-token.mjs` reads it.
   `node scripts/loop/app-token.mjs` checks it and lists the token's permissions.
-- **Repo variable** `LOOP_LOGINS` = `claude[bot],djm158-site-loop[bot]` (used by the content
-  guard).
-- **Ruleset on `main`:** PRs only, "Check, test and build" and "Content guard" required, one
+- **Ruleset on `main`:** PRs only, "Check, test and build" required, one
   approval, no force pushes; only the admin role (Dan) bypasses.
-- **Labels:** `agent`, `needs-input`, `claude-reviewed`, `content-ok`, `retry`.
-- **Workflows:** `ci.yml`, `content-guard.yml`, and `claude.yml` (`@claude` mentions). The
+- **Labels:** `agent`, `needs-input`, `claude-reviewed`, `content-changed`, `retry`.
+- **Workflows:** `ci.yml`, `content-notice.yml`, and `claude.yml` (`@claude` mentions). The
   `claude-code-review.yml` plugin review was removed in favour of the verify pass.
 - **Machine:** macOS, git 2.39, Node via fnm, pnpm 12, Typst and ffmpeg from Homebrew,
   Playwright's Chromium; docked with the lid closed, never idle-sleeps on AC.

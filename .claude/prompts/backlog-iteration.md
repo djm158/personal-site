@@ -17,9 +17,9 @@ are part of it. Stay within that one item. Everything else in `CLAUDE.md` (conve
 - Content paths you must never edit: `src/content/**`, `resume/resume.yaml`,
   `content/site-content.yaml`, and any other file whose job is to hold page copy. One
   exception: an item that says to move existing copy word for word. Then move it exactly,
-  change no wording, and say in the PR that Dan needs to check it and add the `content-ok`
-  label. CI's content guard enforces this, together with `CLAUDE.md` (a link to `AGENTS.md`),
-  `.claude/**` and `.github/**`.
+  change no wording, and say in the PR that Dan needs to check it. The same goes for
+  `CLAUDE.md` (a link to `AGENTS.md`), `.claude/**` and `.github/**`. CI labels a PR that
+  touches any of these `content-changed`, but doesn't stop it: this rule is what does.
 
 ## Where you are running
 
