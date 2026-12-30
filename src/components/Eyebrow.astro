@@ -6,8 +6,8 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
 };
 
 const sizes = {
-  sm: "text-[11px]",
-  md: "text-xs",
+  sm: "text-[13px]",
+  md: "text-sm",
 };
 
 const {
@@ -18,13 +18,6 @@ const {
 } = Astro.props;
 ---
 
-<Tag
-  class:list={[
-    "text-muted font-mono font-medium tracking-[0.08em] uppercase",
-    sizes[size],
-    className,
-  ]}
-  {...rest}
->
+<Tag class:list={["text-muted font-medium", sizes[size], className]} {...rest}>
   <slot />
 </Tag>
