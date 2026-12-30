@@ -346,6 +346,9 @@ The main calls:
   and GitHub had started blocking its `pull_request_target` trigger. A PR could edit the notice
   itself, which is acceptable for a warning. Labelling every PR, not only agents', is simpler
   (agent).
+- **Agent PRs merge themselves once Dan approves** (2026-12-30). The driver turns on GitHub's
+  auto-merge at the handover; the ruleset on `main` still requires his approval and CI. Squash
+  merges, and asking for his review again after a conflict fix dismisses his approval (agent).
 - **The AI code review was replaced with a verify pass.** Across the first 10 agent PRs the
   diff-only review found nothing; every fix came from Dan using the running page. A separate
   run now checks each PR in a browser.

@@ -17,7 +17,8 @@ merged (see [First runs](#6-first-runs)). The retry pass hasn't met a real case 
 A local driver works through `BACKLOG.md` one item at a time. For each item it starts a fresh,
 headless Claude Code session in a sandbox. The session builds the item and opens one pull
 request as a GitHub App, with before/after screenshots in the description. CI, a content notice,
-an AI code review and a Netlify deploy preview then run on the PR. Dan reviews and merges.
+an AI code review and a Netlify deploy preview then run on the PR. Dan reviews; a PR
+merges by itself once he approves it.
 
 Requirements Dan set at the start:
 
@@ -74,7 +75,7 @@ pnpm loop --watch
    `claude-reviewed` label + review request to Dan
           │
           ▼
-   Dan approves and merges, or requests changes (→ fix run → review requested again)
+   Dan approves (→ auto-merge), or requests changes (→ fix run → review requested again)
 ```
 
 ## 3. The pieces
@@ -253,6 +254,11 @@ then rewrites the PR body and marks it ready, which starts the review.
 - _The handover._ The driver, not the run, adds `claude-reviewed` and requests Dan's review.
   The request puts the PR in Dan's GitHub review queue with GitHub's own notification, and
   because the driver does it, a forgetful run can't leave the same comments to be fixed again.
+- _Auto-merge._ The handover also turns on GitHub's auto-merge (squash), so approving is all
+  Dan has to do. The ruleset decides when a PR may merge, not the driver: it needs his approval
+  and CI, and a new push dismisses the approval. When the rebase pass does that to a PR he had
+  approved, the driver requests his review again. The driver uses the API mutation that only
+  turns auto-merge on, because `gh pr merge --auto` merges at once if nothing blocks the PR.
 - _Dan's round._ When Dan's latest review is "Request changes" and came after the loop last
   requested his review, the next pass runs a fix with his comments since then, and requests
   his review again: the same "re-request review" a human contributor would click. Approving,

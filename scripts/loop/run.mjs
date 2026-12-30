@@ -414,13 +414,47 @@ const latestVerdict = (gh, number) =>
     .at(-1);
 
 /**
+ * Turn on GitHub's auto-merge, so a PR merges once Dan approves it and CI passes. The mutation
+ * rather than `gh pr merge --auto`, which merges at once when nothing blocks the PR: this one
+ * fails instead, so the driver never merges anything itself.
+ */
+function enableAutoMerge(gh, number) {
+  try {
+    const { id, autoMergeRequest } = gh.json(
+      "pr",
+      "view",
+      String(number),
+      "--repo",
+      REPO,
+      "--json",
+      "id,autoMergeRequest",
+    );
+    if (autoMergeRequest) return;
+    gh(
+      "api",
+      "graphql",
+      "-f",
+      "query=mutation($id: ID!) { enablePullRequestAutoMerge(input: { pullRequestId: $id, mergeMethod: SQUASH }) { clientMutationId } }",
+      "-f",
+      `id=${id}`,
+    );
+  } catch (error) {
+    // The PR is still handed over; Dan merges it by hand.
+    const why = String(error.stderr || error.message)
+      .trim()
+      .split("\n")[0];
+    log(`  #${number}: couldn't turn on auto-merge: ${why}`);
+  }
+}
+
+/**
  * Where a ready agent PR stands with feedback. Two rounds:
  *
  * 1. The verify pass. Once CI has finished, a fresh run checks the PR in a real browser and
  *    posts a `## Verify` report (skipped when nothing that renders changed). Its problems, and
  *    anything Dan said since the PR became ready, get a fix run. Then the driver hands over:
- *    it adds `claude-reviewed` and requests Dan's review, so the PR shows up in his GitHub
- *    review requests.
+ *    it adds `claude-reviewed`, turns on auto-merge and requests Dan's review, so the PR shows
+ *    up in his GitHub review requests and merges when he approves it.
  * 2. Dan's reviews. When his latest review is "Request changes" and came after the loop last
  *    requested his review, his comments since then get a fix run, and the driver requests his
  *    review again. Approving, or reviewing with plain comments, starts nothing. A review he
@@ -992,27 +1026,8 @@ async function pass() {
       });
     }
 
-    // Then PRs that conflict with main: they can't merge, and CI doesn't run on them, so
-    // they come before fix passes. One waiting on Dan keeps waiting.
-    const conflicting = open.find(
-      (pr) =>
-        pr.mergeable === "CONFLICTING" &&
-        !pr.labels.some((label) => label.name === "needs-input"),
-    );
-    if (conflicting) {
-      const item = itemFor(conflicting);
-      if (opts["dry-run"]) {
-        log(`Next: merge main into #${conflicting.number} (${item.slug})`);
-        return "idle";
-      }
-      return await runItem(item, token, {
-        kind: "rebase",
-        number: conflicting.number,
-        comments: [],
-      });
-    }
-
-    // Hand a PR to Dan: label it and request his review, which also notifies him on GitHub.
+    // Hand a PR to Dan: label it, turn on auto-merge and request his review, which also
+    // notifies him on GitHub.
     // Requesting his review again is what closes a round of his feedback. After a fix run,
     // `readAt` is when it read the feedback: if Dan requested changes since, the request is
     // left out, so his review still counts as new and gets the next fix run.
@@ -1038,6 +1053,7 @@ async function pass() {
           return;
         }
       }
+      enableAutoMerge(gh, pr.number);
       try {
         gh(
           "api",
@@ -1056,6 +1072,34 @@ async function pass() {
       }
       notify("Backlog loop", `#${pr.number} is ready for your review`);
     };
+
+    // Then PRs that conflict with main: they can't merge, and CI doesn't run on them, so
+    // they come before fix passes. One waiting on Dan keeps waiting.
+    const conflicting = open.find(
+      (pr) =>
+        pr.mergeable === "CONFLICTING" &&
+        !pr.labels.some((label) => label.name === "needs-input"),
+    );
+    if (conflicting) {
+      const item = itemFor(conflicting);
+      if (opts["dry-run"]) {
+        log(`Next: merge main into #${conflicting.number} (${item.slug})`);
+        return "idle";
+      }
+      const result = await runItem(item, token, {
+        kind: "rebase",
+        number: conflicting.number,
+        comments: [],
+      });
+      // Pushing the merge dismisses Dan's approval, so ask for it again. Not in other cases: a
+      // new request would mark his unread "Request changes" as handled.
+      if (
+        result.startsWith("rebased") &&
+        latestVerdict(gh, conflicting.number)?.state === "DISMISSED"
+      )
+        handOver(conflicting);
+      return result;
+    }
 
     // Then feedback: fixes first (they're further along), then verify passes.
     let toFix = null;
