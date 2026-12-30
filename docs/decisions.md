@@ -72,7 +72,7 @@ new content for them; the skill picker and landing polish came first.
 **All site copy in two content files** · 2026-10-29 · #5, `backlog-loop.md`
 Copy lives only in `resume/resume.yaml` and `src/content/site-content.yaml` (and later the blog
 and projects collections). That turns "did an agent change my words?" into "did a PR touch
-these paths?", which the content guard can check.
+these paths?", which the content notice can check.
 
 **Home copy as an Astro content collection, numbers in the page** · 2026-10-29 · #5
 (Dan, in review)
@@ -289,7 +289,7 @@ The build doesn't type-check, so `astro check` runs separately. CI, not the agen
 is what proves the checks pass.
 
 **Ruleset on `main`** · 2026-10-29 · `backlog-loop.md`
-PRs only, CI and the content guard required, no force pushes, one approval. Approvals went
+PRs only, CI required, no force pushes, one approval. Approvals went
 from 0 to 1 once agent PRs came from a GitHub App instead of Dan's account, since Dan can't
 approve his own PRs.
 
@@ -334,8 +334,12 @@ The main calls:
   Workflows.
 - **A GitHub App identity**, so the loop can't bypass protections the way Dan's own account
   can, with tokens scoped to one repo that expire in an hour.
-- **A content guard in CI**, so an agent PR touching copy, `.github/**` or its own
-  instructions fails until Dan adds `content-ok`.
+- **A content notice in CI**: a PR touching copy, `.github/**` or the loop's instructions gets
+  a `content-changed` label. It replaced a required check that failed until Dan added
+  `content-ok` (2026-12-30): he found it too restrictive now that `main` needs his approval,
+  and GitHub had started blocking its `pull_request_target` trigger. A PR could edit the notice
+  itself, which is acceptable for a warning. Labelling every PR, not only agents', is simpler
+  (agent).
 - **The AI code review was replaced with a verify pass.** Across the first 10 agent PRs the
   diff-only review found nothing; every fix came from Dan using the running page. A separate
   run now checks each PR in a browser.

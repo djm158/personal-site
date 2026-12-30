@@ -143,7 +143,7 @@ for the design session and the `chat-widget` spec.
 - [A widget on every page reads as templated] → For the design session. The site's own avatar
   is a candidate for the launcher.
 - [The facts file is content the loop must not write] → Dan writes it first. Check whether CI's
-  content guard covers a new file under `content/` or needs a new path.
+  content notice covers a new file under `content/` or needs a new path.
 
 ## Migration Plan
 
