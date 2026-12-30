@@ -301,8 +301,9 @@ back to rejected rather than retrying forever.
 "an agent changed content" becomes "a PR changed one of these paths".
 
 **A label, not a gate.** `content-notice.yml` adds `content-changed` to any PR that touches
-site copy, `.github/**`, `.claude/**`, `CLAUDE.md` or `AGENTS.md`. The prompt still tells the
-agent not to edit them, and Dan's approval is what stops a change he doesn't want. The label
+site copy, `.github/**`, `.claude/**`, `CLAUDE.md`, `AGENTS.md` or `scripts/loop/**` (the
+driver, which runs on Dan's Mac outside the sandbox). The prompt still tells the
+agent not to edit any of them except `scripts/loop/**`, and Dan's approval is what stops a change he doesn't want. The label
 stays on if a later push undoes the change.
 
 **It used to be a required check.** The content guard failed agent PRs that touched these paths

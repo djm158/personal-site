@@ -16,6 +16,8 @@ on:
       - AGENTS.md
       - .claude/**
       - .github/**
+      # The loop's driver, which runs on Dan's Mac outside the sandbox
+      - scripts/loop/**
 
 permissions:
   pull-requests: write # add the label
