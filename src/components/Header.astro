@@ -1,6 +1,5 @@
 ---
 import AvatarMini from "../assets/avatar-mini.svg";
-import Button from "./Button.astro";
 import Container from "./Container.astro";
 import MobileMenu from "./MobileMenu.astro";
 import ThemeSwitch from "./ThemeSwitch.astro";
@@ -37,14 +36,13 @@ const links = [
           {l.label}
         </a>
       ))}
-      <ThemeSwitch aria-label="Night mode" class="self-center ml-1.5" />
-      <Button
+      <a
         href="/resume/"
-        size="sm"
-        class="ml-2 motion-safe:transition-transform motion-safe:duration-200 motion-safe:hover:-translate-y-0.5"
+        class="no-underline rounded-full hover:bg-surface hover:text-ink px-3.5 py-2 font-[450] text-sm transition-colors duration-200"
       >
         Résumé
-      </Button>
+      </a>
+      <ThemeSwitch aria-label="Night mode" class="self-center ml-1.5" />
     </div>
     <MobileMenu links={links} />
   </Container>

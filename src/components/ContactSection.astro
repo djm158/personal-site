@@ -6,17 +6,15 @@ import Emphasis from "./Emphasis.astro";
 import Eyebrow from "./Eyebrow.astro";
 
 type Props = {
-  number: string;
   contact: CollectionEntry<"siteContent">["data"]["contact"];
 };
 
-const { number, contact } = Astro.props;
+const { contact } = Astro.props;
 const { form, success } = contact;
 
-const labelClass =
-  "flex flex-col gap-2 font-mono font-medium text-[11px] tracking-[0.08em] uppercase text-muted";
+const labelClass = "flex flex-col gap-2 font-medium text-[13px] text-muted";
 const fieldClass =
-  "bg-bg border border-line rounded-xl py-3.5 px-4 font-sans font-normal text-base text-ink tracking-normal normal-case focus:border-accent aria-invalid:border-accent motion-safe:transition-colors motion-safe:duration-200";
+  "bg-bg border border-line rounded-xl py-3.5 px-4 font-normal text-base text-ink focus:border-accent aria-invalid:border-accent motion-safe:transition-colors motion-safe:duration-200";
 ---
 
 <Container
@@ -25,9 +23,6 @@ const fieldClass =
   class="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-[clamp(40px,6vw,96px)] py-[clamp(80px,10vw,136px)]"
 >
   <div>
-    <Eyebrow as="p" class="mb-4">
-      {number} — {contact.eyebrow}
-    </Eyebrow>
     <h2 class="font-serif text-[clamp(60px,8vw,116px)]/[0.9] tracking-[-0.03em] mb-6">
       <Emphasis segments={contact.heading} />
     </h2>
@@ -130,7 +125,7 @@ const fieldClass =
       data-contact-success
       data-heading={success.heading}
       data-body={success.body}
-      class="min-h-90 flex flex-col justify-center gap-4"
+      class="flex flex-col justify-center gap-4"
     >
       <div
         aria-hidden="true"
@@ -228,6 +223,8 @@ const fieldClass =
 
       heading.textContent = fillTemplate(success.dataset.heading ?? "", values);
       body.textContent = fillTemplate(success.dataset.body ?? "", values);
+      // As tall as the form it replaces, so the page below doesn't jump up
+      success.style.minHeight = `${form.offsetHeight}px`;
       form.hidden = true;
       success.hidden = false;
       heading.focus();
