@@ -55,6 +55,12 @@ The loop's attempt (#19) was closed after two rounds of requested changes, and t
 deferred. Smooth section scrolling and reduced-motion support no longer wait on it. _Why: to
 fill in._
 
+**Security headers in `netlify.toml`, without a Content-Security-Policy** · 2026-12-30 ·
+`netlify.toml`
+Every path gets `nosniff`, a referrer policy, a ban on framing, and camera, microphone and
+geolocation turned off. A CSP is left out because the inline theme script needs its own
+decision.
+
 ## Content and data
 
 **The design is a spec, not code to port** · 2026-10-10 · `CLAUDE.md`
