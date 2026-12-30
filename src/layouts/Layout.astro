@@ -5,6 +5,7 @@ import { Font } from "astro:assets";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { openGraphTags, type OgImage } from "../lib/open-graph";
+import { pageUrl } from "../lib/page-url";
 import { THEME_KEY } from "../lib/theme";
 
 interface Props {
@@ -17,13 +18,15 @@ interface Props {
 const { title, description, ogImage } = Astro.props;
 const siteName = "Daniel McGrath";
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
+// `site` is set in astro.config; Astro.url only falls back to localhost
+const site = Astro.site ?? Astro.url;
+const url = pageUrl(Astro.url.pathname, site);
 const ogTags = openGraphTags({
   title: fullTitle,
   description,
   siteName,
-  pathname: Astro.url.pathname,
-  // `site` is set in astro.config; Astro.url only falls back to localhost
-  site: Astro.site ?? Astro.url,
+  url,
+  site,
   image: ogImage,
 });
 ---
@@ -35,6 +38,7 @@ const ogTags = openGraphTags({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{fullTitle}</title>
+    <link rel="canonical" href={url} />
     {ogTags.map((tag) => (
       <meta {...tag} />
     ))}
