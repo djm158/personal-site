@@ -11,10 +11,12 @@ import Ride from "../components/Ride.astro";
 import RideTrigger from "../components/RideTrigger.astro";
 import TextLink from "../components/TextLink.astro";
 import Layout from "../layouts/Layout.astro";
+import { personJsonLd } from "../lib/person-json-ld";
 import { formatYearSpan } from "../lib/resume/dates";
 import { loadResume } from "../lib/resume/load";
 
-const { roles } = loadResume();
+const { name, links, roles } = loadResume();
+const person = personJsonLd({ name, links, site: Astro.site ?? Astro.url });
 // The file loader only logs when the YAML can't be read, so fail the build here instead
 const home = await getEntry("siteContent", "home");
 if (!home) throw new Error("src/content/site-content.yaml did not load");
@@ -45,6 +47,7 @@ const letterMotions = [
 ---
 
 <Layout description={description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={person} />
   <!-- the hero and the marquee share a wrapper so the cyclist's layer (Ride) can span both -->
   <div class="relative">
     <section class="relative overflow-hidden">
