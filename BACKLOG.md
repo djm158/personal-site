@@ -12,6 +12,10 @@ Tags at the end of an item steer the backlog loop (`.claude/prompts/backlog-iter
   waits on something
 - No tag: the loop ignores it
 
+New agent items say why before their tags: `<what to build>. Why: <the problem it solves>
+(agent: <slug>)`. The PR's opening is written from it. A section's introduction can give the
+reason for all of its items.
+
 ## v0 scope
 
 v0 ships fast so work can move on to projects: the résumé as it stands (no skill picker) and a
@@ -158,6 +162,13 @@ LaTeX (then the PDF) is generated from it. Nothing parses LaTeX in the build.
 - [x] Security headers in `netlify.toml` for every path: `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, and a `Permissions-Policy` that turns off camera, microphone and geolocation. No Content-Security-Policy: the inline theme script needs its own decision. `astro preview` doesn't read this file, so list the headers under "Also check" for Dan to confirm on the deploy preview (agent: security-headers)
 
 ## 7. Site chat
+
+Why: visitors can read the site but can't ask it anything. A chat gives them a faster way to
+find out about Dan's experience and a direct route to getting in touch. These items pay off only
+once the endpoint and widget are live. Until then, each covers one risk: request validation caps
+what a visitor can send, and so what a chat can cost; the system prompt keeps answers to facts
+about Dan; the contact draft lets a visitor check a message before it's sent; the handler joins
+them up without leaking internal errors.
 
 The endpoint's logic, with no UI, no network calls and nothing visitors can see. Follow
 `openspec/changes/add-site-chat/design.md`; decision numbers below refer to it. The widget waits

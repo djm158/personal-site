@@ -140,17 +140,28 @@ gh pr create --base main --head agent/<slug> --label agent \
 
 ### The PR body
 
-Dan reads the body on GitHub, then opens the deploy preview to try the change. He needs to
-know what a visitor will see change, what to check, and anything you departed from or
-noticed. The diff, CI and the screenshots already show the rest, so don't repeat them: no
-file, class or function names unless he needs them to read the diff, no "checks pass" line, no
-mention of ticking `BACKLOG.md`.
+Dan reads the body on GitHub, then opens the deploy preview to try the change. He may have
+forgotten the item, so he needs to know why the change is worth having before anything else.
+Then he needs what changes, what to check, and anything you departed from or noticed. The
+diff, CI and the screenshots already show the rest, so don't repeat them: no file, class or
+function names unless he needs them to read the diff, no "checks pass" line, no mention of
+ticking `BACKLOG.md`.
 
 Keep your own words short: under about 100 when the diff is under ~30 lines, under 250
 otherwise. The item quote and the media don't count. A small change gets a small body.
 
+Always fill in **Why**, even when the item gives the reason, and put it in your own words:
+
+- Say what was wrong or missing before, who it affected, and what's better now.
+- Explain any term someone outside that specialism wouldn't know.
+- Don't oversell. If the gain is small, or only pays off once later work lands, say so.
+- The reason comes from the item's "Why:" or its section's introduction. If neither gives one,
+  start with "My reading:" so Dan can tell it's your guess.
+
 ```markdown
-<One or two sentences: what changes for a visitor, and why if the item doesn't already say.>
+**Why:** <Two sentences at most.>
+
+**What changes:** <One sentence. If visitors won't see it, say so, and say what does change.>
 
 > <the item's text, verbatim>
 
@@ -175,7 +186,11 @@ most.
 Example, for a two-class change:
 
 ```markdown
-**Download PDF** on `/resume` now lifts 2px on hover, the same as the header's Résumé button.
+**Why:** My reading: the two résumé buttons behaved differently on hover, which looked like a
+mistake. It's a small polish fix.
+
+**What changes:** **Download PDF** on `/resume` now lifts 2px on hover, the same as the header's
+Résumé button.
 
 > Download PDF button hover: lift it on hover the same way the header's Résumé button does
 > (`transition-transform duration-200 hover:-translate-y-0.5` in `Header.astro`)
@@ -190,6 +205,17 @@ Noticed, not changed: neither button turns the lift off under reduced motion (no
 `motion-safe:`). I matched the header, as the item asks.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
+```
+
+Example opening, for a change visitors can't see:
+
+```markdown
+**Why:** The same page can be reached at several addresses, such as links with tracking codes,
+and search engines may treat them as separate pages. This tells them which one is official; on
+a two-page site it's a small gain.
+
+**What changes:** Each page now names its official address in its hidden metadata. Visitors
+won't see a difference.
 ```
 
 Don't wait for CI, the review or the deploy preview; other runs handle those.
