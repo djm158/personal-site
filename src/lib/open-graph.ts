@@ -29,7 +29,8 @@ interface OpenGraphInput {
   title: string;
   description: string;
   siteName: string;
-  pathname: string;
+  /** The page's canonical URL, from `pageUrl` */
+  url: string;
   site: URL;
   image?: OgImage;
 }
@@ -38,7 +39,7 @@ export function openGraphTags({
   title,
   description,
   siteName,
-  pathname,
+  url,
   site,
   image = OG_IMAGE,
 }: OpenGraphInput): MetaTag[] {
@@ -47,7 +48,7 @@ export function openGraphTags({
     { property: "og:site_name", content: siteName },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    { property: "og:url", content: new URL(pathname, site).href },
+    { property: "og:url", content: url },
     { property: "og:image", content: new URL(image.path, site).href },
     { property: "og:image:width", content: String(image.width) },
     { property: "og:image:height", content: String(image.height) },

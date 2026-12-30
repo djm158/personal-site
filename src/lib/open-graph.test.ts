@@ -10,7 +10,7 @@ describe("openGraphTags", () => {
         title: "Résumé · Daniel McGrath",
         description: "Roles and skills.",
         siteName: "Daniel McGrath",
-        pathname: "/resume/",
+        url: "https://danielmcgrath.xyz/resume/",
         site,
       }),
     ).toEqual([
@@ -27,26 +27,12 @@ describe("openGraphTags", () => {
     ]);
   });
 
-  test("gives the home page the bare site URL", () => {
-    const tags = openGraphTags({
-      title: "Daniel McGrath",
-      description: "Hi.",
-      siteName: "Daniel McGrath",
-      pathname: "/",
-      site,
-    });
-    expect(tags).toContainEqual({
-      property: "og:url",
-      content: "https://danielmcgrath.xyz/",
-    });
-  });
-
   test("uses an absolute image URL whatever the page", () => {
     const tags = openGraphTags({
       title: "Daniel McGrath",
       description: "Hi.",
       siteName: "Daniel McGrath",
-      pathname: "/resume/",
+      url: "https://deploy-preview-1--example.netlify.app/resume/",
       site: new URL("https://deploy-preview-1--example.netlify.app"),
     });
     expect(tags).toContainEqual({
@@ -60,7 +46,7 @@ describe("openGraphTags", () => {
       title: "Résumé · Daniel McGrath",
       description: "Roles and skills.",
       siteName: "Daniel McGrath",
-      pathname: "/resume/",
+      url: "https://danielmcgrath.xyz/resume/",
       site,
       image: RESUME_OG_IMAGE,
     });
