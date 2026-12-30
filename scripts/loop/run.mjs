@@ -33,6 +33,8 @@ Runs one backlog item: picks it, opens a PR for it as djm158-site-loop[bot], and
   --notify            macOS notification when a PR becomes your turn.
   --max-usage <pct>   Pause before your subscription's 5-hour window is this full, until it
                       resets, leaving room for your own sessions. Default: 80 (7-day: 90)
+  --max-prs <n>       Start no new item while this many agent PRs are open. Default: 5
+                      (0: only finish the open ones)
   --smoke             Check the setup: mint a token, clone, and have Claude run a fixed list
                       of sandbox checks. Opens no PR.
   --model <name>      Default: opus
@@ -55,6 +57,7 @@ const { values: opts } = parseArgs({
     every: { type: "string", default: "3" },
     notify: { type: "boolean", default: false },
     "max-usage": { type: "string", default: "80" },
+    "max-prs": { type: "string", default: "5" },
     smoke: { type: "boolean", default: false },
     model: { type: "string", default: "opus" },
     "verify-model": { type: "string", default: "sonnet" },
@@ -70,13 +73,18 @@ if (opts.help) {
   console.log(HELP);
   process.exit(0);
 }
+// Checked because a typo would become NaN, which no PR count reaches: no cap at all.
+if (!/^\d+$/.test(opts["max-prs"])) {
+  console.error(`--max-prs must be a whole number, not "${opts["max-prs"]}".`);
+  process.exit(1);
+}
 
 const REPO = "djm158/personal-site";
 const REMOTE = `https://github.com/${REPO}.git`;
 const ROOT = resolve(import.meta.dirname, "../..");
 const LOG_DIR = join(ROOT, ".loop");
 const RUNS_DIR = join(homedir(), ".cache/personal-site-loop/runs");
-const PR_CAP = 3;
+const PR_CAP = Number(opts["max-prs"]);
 const BOT = {
   name: "djm158-site-loop[bot]",
   email: "350019459+djm158-site-loop[bot]@users.noreply.github.com",
@@ -1131,7 +1139,7 @@ async function pass() {
       });
     }
     if (open.length >= PR_CAP) {
-      log(`Idle: ${open.length} agent PRs are open (cap ${PR_CAP}).`);
+      log(`Idle: ${open.length} agent PRs are open (--max-prs ${PR_CAP}).`);
       return "idle";
     }
     if (!pick.item) {
