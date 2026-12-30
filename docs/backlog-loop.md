@@ -16,8 +16,9 @@ merged (see [First runs](#6-first-runs)). The retry pass hasn't met a real case 
 
 A local driver works through `BACKLOG.md` one item at a time. For each item it starts a fresh,
 headless Claude Code session in a sandbox. The session builds the item and opens one pull
-request as a GitHub App, with before/after screenshots in the description. CI, a content guard,
-an AI code review and a Netlify deploy preview then run on the PR. Dan reviews and merges.
+request as a GitHub App, with before/after screenshots in the description. CI, a content notice,
+an AI code review and a Netlify deploy preview then run on the PR. Dan reviews; a PR
+merges by itself once he approves it.
 
 Requirements Dan set at the start:
 
@@ -67,34 +68,34 @@ pnpm loop --watch
  └─ revoke the token, delete the run folder
           │
           ▼  on GitHub
-   CI (check, test, build) · content guard · Netlify preview
+   CI (check, test, build) · content notice · Netlify preview
           │
           ▼
    next passes: verify run → fix run if it found problems → hand over:
    `claude-reviewed` label + review request to Dan
           │
           ▼
-   Dan approves and merges, or requests changes (→ fix run → review requested again)
+   Dan approves (→ auto-merge), or requests changes (→ fix run → review requested again)
 ```
 
 ## 3. The pieces
 
-| Piece             | File                                                               | Job                                                                                                                                                                                                 |
-| ----------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Backlog tags      | `BACKLOG.md`                                                       | `(agent: slug)` opts an item in; `(after: slug)` waits on another; `(me)` and `(deferred)` keep it out                                                                                              |
-| Driver            | `scripts/loop/run.mjs`                                             | Limits, survey, selection, clone, runs Claude, live feed, logs, cleanup. `--dry-run`, `--smoke`, `--until-idle`, `--watch`, `--notify`                                                              |
-| Selection         | `scripts/loop/backlog.mjs`                                         | Pure functions with Vitest tests: parse the backlog, pick the next item or retry, report rejected or stranded items                                                                                 |
-| App tokens        | `scripts/loop/app-token.mjs`                                       | JWT from the keychain key, mint and revoke installation tokens                                                                                                                                      |
-| Sandbox settings  | `.claude/loop-settings.json`                                       | Network allowlist, blocked credential paths, permission rules                                                                                                                                       |
-| Iteration prompt  | `.claude/prompts/backlog-iteration.md`                             | What one run does, the PR template, hard rules, output format                                                                                                                                       |
-| Pass addenda      | `.claude/prompts/backlog-{resume,fix,rebase,retry}.md`             | Added after the iteration prompt for the other passes; each replaces only the steps that differ                                                                                                     |
-| Screenshot helper | `scripts/pr-media.mjs`                                             | Before/after PNGs and GIFs with Playwright, markdown for the PR                                                                                                                                     |
-| Media hosting     | orphan `pr-assets` branch                                          | Images linked from PRs by `raw.githubusercontent.com` URL                                                                                                                                           |
-| CI                | `.github/workflows/ci.yml`                                         | `pnpm format:check`, `pnpm check`, `pnpm test --run`, `pnpm build` (with Typst), `pnpm test:a11y` (Playwright browser cached)                                                                       |
-| Content guard     | `.github/workflows/content-guard.yml`, `.github/content-paths.txt` | Fails agent PRs that touch content until Dan adds `content-ok`                                                                                                                                      |
-| Verify pass       | `.claude/prompts/backlog-verify.md`                                | A fresh Sonnet run checks each ready PR in a real browser and posts a `## Verify` report; replaced the `claude-code-action` review                                                                  |
-| Ruleset on `main` | GitHub settings                                                    | PRs only, both checks required, no force push; only the admin role bypasses                                                                                                                         |
-| Labels            | GitHub                                                             | `agent` (made by the loop), `needs-input` (blocked, Dan's turn), `claude-reviewed` (Claude's review handled, Dan's turn), `content-ok` (Dan approved content), `retry` (on a closed PR: start over) |
+| Piece             | File                                                   | Job                                                                                                                                                                                                                  |
+| ----------------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Backlog tags      | `BACKLOG.md`                                           | `(agent: slug)` opts an item in; `(after: slug)` waits on another; `(me)` and `(deferred)` keep it out                                                                                                               |
+| Driver            | `scripts/loop/run.mjs`                                 | Limits, survey, selection, clone, runs Claude, live feed, logs, cleanup. `--dry-run`, `--smoke`, `--until-idle`, `--watch`, `--notify`                                                                               |
+| Selection         | `scripts/loop/backlog.mjs`                             | Pure functions with Vitest tests: parse the backlog, pick the next item or retry, report rejected or stranded items                                                                                                  |
+| App tokens        | `scripts/loop/app-token.mjs`                           | JWT from the keychain key, mint and revoke installation tokens                                                                                                                                                       |
+| Sandbox settings  | `.claude/loop-settings.json`                           | Network allowlist, blocked credential paths, permission rules                                                                                                                                                        |
+| Iteration prompt  | `.claude/prompts/backlog-iteration.md`                 | What one run does, the PR template, hard rules, output format                                                                                                                                                        |
+| Pass addenda      | `.claude/prompts/backlog-{resume,fix,rebase,retry}.md` | Added after the iteration prompt for the other passes; each replaces only the steps that differ                                                                                                                      |
+| Screenshot helper | `scripts/pr-media.mjs`                                 | Before/after PNGs and GIFs with Playwright, markdown for the PR                                                                                                                                                      |
+| Media hosting     | orphan `pr-assets` branch                              | Images linked from PRs by `raw.githubusercontent.com` URL                                                                                                                                                            |
+| CI                | `.github/workflows/ci.yml`                             | `pnpm format:check`, `pnpm check`, `pnpm test --run`, `pnpm build` (with Typst), `pnpm test:a11y` (Playwright browser cached)                                                                                        |
+| Content notice    | `.github/workflows/content-notice.yml`                 | Labels PRs that touch content or the loop's rules `content-changed`                                                                                                                                                  |
+| Verify pass       | `.claude/prompts/backlog-verify.md`                    | A fresh Sonnet run checks each ready PR in a real browser and posts a `## Verify` report; replaced the `claude-code-action` review                                                                                   |
+| Ruleset on `main` | GitHub settings                                        | PRs only, both checks required, no force push; only the admin role bypasses                                                                                                                                          |
+| Labels            | GitHub                                                 | `agent` (made by the loop), `needs-input` (blocked, Dan's turn), `claude-reviewed` (Claude's review handled, Dan's turn), `content-changed` (touches copy or the loop's rules), `retry` (on a closed PR: start over) |
 
 ## 4. Decisions and why
 
@@ -253,6 +254,11 @@ then rewrites the PR body and marks it ready, which starts the review.
 - _The handover._ The driver, not the run, adds `claude-reviewed` and requests Dan's review.
   The request puts the PR in Dan's GitHub review queue with GitHub's own notification, and
   because the driver does it, a forgetful run can't leave the same comments to be fixed again.
+- _Auto-merge._ The handover also turns on GitHub's auto-merge (squash), so approving is all
+  Dan has to do. The ruleset decides when a PR may merge, not the driver: it needs his approval
+  and CI, and a new push dismisses the approval. When the rebase pass does that to a PR he had
+  approved, the driver requests his review again. The driver uses the API mutation that only
+  turns auto-merge on, because `gh pr merge --auto` merges at once if nothing blocks the PR.
 - _Dan's round._ When Dan's latest review is "Request changes" and came after the loop last
   requested his review, the next pass runs a fix with his comments since then, and requests
   his review again: the same "re-request review" a human contributor would click. Approving,
@@ -288,30 +294,24 @@ run reads the old PR and Dan's comments on it, and the new PR says what it repla
 did differently. The newest PR from a branch decides the item's state, so a rejected retry goes
 back to rejected rather than retrying forever.
 
-### Content guard
-
-**Enforced by CI, not just the prompt.** The prompt forbids content edits, but a prompt is a
-request. Claude Code's docs: "If something has to happen every time, make it a hook, a deny
-rule, or a managed setting."
+### Content notice
 
 **Site copy in two files.** Dan's call: all copy lives in `resume/resume.yaml` and
-`content/site-content.yaml` (plus markdown collections for posts and projects later), so "an
-agent changed content" becomes "an agent changed one of these paths".
+`src/content/site-content.yaml` (plus markdown collections for posts and projects later), so
+"an agent changed content" becomes "a PR changed one of these paths".
 
-**How it decides.** A PR counts as an agent PR if the branch starts with `agent/`, a commit has
-the Claude co-author trailer, or the PR or a commit comes from an account in the `LOOP_LOGINS`
-variable. If it touches a listed path it fails until the `content-ok` label is present.
+**A label, not a gate.** `content-notice.yml` adds `content-changed` to any PR that touches
+site copy, `.github/**`, `.claude/**`, `CLAUDE.md`, `AGENTS.md` or `scripts/loop/**` (the
+driver, which runs on Dan's Mac outside the sandbox). The prompt still tells the
+agent not to edit any of them except `scripts/loop/**`, and Dan's approval is what stops a change he doesn't want. The label
+stays on if a later push undoes the change.
 
-**Details that close loopholes:**
-
-- `pull_request_target`, so the workflow runs as it is on `main`. With `pull_request`, a PR
-  could edit the guard to pass itself. Nothing from the PR is checked out or executed.
-- The path list is read from `main` for the same reason.
-- The label only counts if Dan added it, checked in the PR's event history. Anyone with write
-  access can add labels, including the loop.
-- If protected files change after approval, the guard removes the label.
-- `.github/**`, `.claude/**` and `CLAUDE.md` are protected too, so an agent can't weaken CI or
-  its own instructions unnoticed.
+**It used to be a required check.** The content guard failed agent PRs that touched these paths
+until Dan added a `content-ok` label. It ran on `pull_request_target`, so that a PR couldn't
+edit the guard to pass itself. In December 2026 its runs stopped starting, because GitHub now
+blocks that trigger on public repos by default, and as a required check it held up every merge.
+Dan had also come to find it too restrictive: once `main` needed his approval, the label asked
+him to approve the same change twice.
 
 ### Identity and access
 
@@ -341,8 +341,8 @@ data out) describes the risk once the fix pass reads PR comments on a public rep
 agent gets the 1-hour token as `GH_TOKEN`, and git uses it through a credential helper that
 reads the environment, so the token never sits in a config file.
 
-**A ruleset on `main`.** PRs only, "Check, test and build" and "Content guard" required
-(pinned to the GitHub Actions app, so no other app can satisfy them), no force pushes, and only
+**A ruleset on `main`.** PRs only, "Check, test and build" required
+(pinned to the GitHub Actions app, so no other app can satisfy it), no force pushes, and only
 the admin role can bypass, and one approval. Approvals started at 0, because while agent PRs
 were opened under Dan's account he couldn't approve them, and went to 1 once PRs came from the
 App. Anthropic's best practices say the same: before leaving a task running, "protect `main`
