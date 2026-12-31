@@ -61,6 +61,13 @@ Every path gets `nosniff`, a referrer policy, a ban on framing, and camera, micr
 geolocation turned off. A CSP is left out because the inline theme script needs its own
 decision.
 
+**JSON-LD `Person` on the home page only, using the share image** · 2026-12-30 ·
+`src/lib/person-json-ld.ts` (agent)
+`image` is `og.png`, the large picture of Dan's avatar the site already publishes; the others
+are icons. `sameAs` keeps only the résumé links on GitHub and
+LinkedIn, so a link added for another reason isn't claimed as a profile. Pages put their own
+tags in the `<head>` through a `head` slot in `Layout`.
+
 ## Content and data
 
 **The design is a spec, not code to port** · 2026-10-10 · `CLAUDE.md`
