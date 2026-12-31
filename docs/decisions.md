@@ -295,6 +295,12 @@ island). The calls below were the agent's:
 - **Browser tests for the ride run with the axe checks (agent),** in `e2e/ride.e2e.ts`, on
   Playwright's fake clock.
 
+**Chat system prompt: fixed instructions, then the whole résumé** · 2026-12-30 · agent/chat-prompt (agent)
+`buildSystemPrompt` puts every résumé fact in the prompt, as the site chat design proposes
+(`openspec/changes/add-site-chat/design.md`, decision 3). Nothing that varies, such as today's
+date, goes in, so the prompt can be cached; the cost is that the model isn't told what day it
+is. Personal facts are plain text for now, because Dan's file will settle its own shape.
+
 ## Operations
 
 **CI runs check, test and build on every PR** · 2026-10-29 · 98c3594
