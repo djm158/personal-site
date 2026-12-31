@@ -295,6 +295,13 @@ island). The calls below were the agent's:
 - **Browser tests for the ride run with the axe checks (agent),** in `e2e/ride.e2e.ts`, on
   Playwright's fake clock.
 
+**Chat request rules the design left open** · 2026-12-30 · agent/chat-request (agent)
+`src/lib/chat/request.ts` returns `{ ok, messages }` or `{ ok, error }`, where `error` is a short
+code; the widget will turn codes into copy. A blank message is invalid, and so is content sent
+as a list of blocks: only plain strings pass. Length is counted in UTF-16 units, the same as a
+textarea's `maxlength`, so the widget and the endpoint agree. It's plain checks, not Zod, so the
+widget can import the limits without shipping Zod to the browser.
+
 ## Operations
 
 **CI runs check, test and build on every PR** · 2026-10-29 · 98c3594
