@@ -295,6 +295,13 @@ island). The calls below were the agent's:
 - **Browser tests for the ride run with the axe checks (agent),** in `e2e/ride.e2e.ts`, on
   Playwright's fake clock.
 
+**Chat contact draft rules the design left open** · 2026-12-30 · agent/chat-contact-draft (agent)
+`src/lib/chat/tools.ts` checks the model's draft with the contact form's own email rule, so the
+two can't disagree. A blank name or email counts as not given, because models often fill
+optional fields with an empty string. A topic has to match the list exactly. The form's
+five-character minimum isn't applied to drafts: the visitor can still edit the message, and the
+form's validation runs when they send it.
+
 ## Operations
 
 **CI runs check, test and build on every PR** · 2026-10-29 · 98c3594
