@@ -359,5 +359,10 @@ The main calls:
 - **The AI code review was replaced with a verify pass.** Across the first 10 agent PRs the
   diff-only review found nothing; every fix came from Dan using the running page. A separate
   run now checks each PR in a browser.
+- **PRs open with why, and backlog items carry the reason** (2026-12-30). Dan often had to ask
+  an agent what a PR was for: the template asked for the reason only "if the item doesn't
+  already say", and items said what to build, not why. Dan labels a PR `unclear` when he still
+  has to ask, and the share of PRs with that label is the measure. Items that already had an
+  open PR were left as they were, to avoid conflicts (agent).
 - **Claude Code's sandbox and a fresh clone per run**, not a second macOS user or a git
   worktree.

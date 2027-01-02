@@ -34,6 +34,7 @@ pnpm loop                                  # one pass, then exit
 | A review request on an agent PR (`claude-reviewed`)       | Built, verified, problems fixed: your turn | Try the Netlify preview. Approve, and it merges and deploys by itself once CI passes (to hold it, disable auto-merge on the PR first). Or submit **Request changes**; the loop fixes your comments and requests your review again |
 | A draft labelled `needs-input`                            | A run was blocked and asked a question     | Answer in a comment (or push a commit), then remove `needs-input`. The next pass resumes it                                                                                                                                       |
 | The `content-changed` label                               | A PR touched site copy or the loop's rules | Read those files' diff closely before approving. Nothing blocks the merge except your approval                                                                                                                                    |
+| A PR whose purpose you can't tell from its description    | The description failed at its job          | Add the `unclear` label, whatever you decide about the change. The share of agent PRs with it shows whether descriptions are improving                                                                                            |
 | A PR you don't want                                       | —                                          | Close it. The item is then skipped as rejected                                                                                                                                                                                    |
 | A PR you want redone from scratch                         | —                                          | Comment on what to do differently, close it, add `retry`                                                                                                                                                                          |
 | "Stranded: branch agent/x has no PR" in the loop's output | A run died after pushing                   | Delete the branch on GitHub; the item becomes eligible again                                                                                                                                                                      |
@@ -87,7 +88,7 @@ Writing backlog items:
   `node scripts/loop/app-token.mjs` checks it and lists the token's permissions.
 - **Ruleset on `main`:** PRs only, "Check, test and build" required, one
   approval, no force pushes; only the admin role (Dan) bypasses.
-- **Labels:** `agent`, `needs-input`, `claude-reviewed`, `content-changed`, `retry`.
+- **Labels:** `agent`, `needs-input`, `claude-reviewed`, `content-changed`, `retry`, `unclear`.
 - **Workflows:** `ci.yml`, `content-notice.yml`, and `claude.yml` (`@claude` mentions). The
   `claude-code-review.yml` plugin review was removed in favour of the verify pass.
 - **Machine:** macOS, git 2.39, Node via fnm, pnpm 12, Typst and ffmpeg from Homebrew,

@@ -18,6 +18,8 @@ agents write most of the code.
 - `BACKLOG.md` is the task list. Tick items off when they are done and add items when scope
   changes. Write follow-ups that are small and well specified as `(agent: <slug>)` items for
   the backlog loop, not `(me)`; chain ones that edit the same files with `(after: <slug>)`.
+  End each one's text, before its tags, with "Why:" and the problem it solves, in a sentence
+  Dan will still understand weeks later.
 
 ## Development
 
